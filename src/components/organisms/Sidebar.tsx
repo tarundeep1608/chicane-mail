@@ -19,6 +19,7 @@ export function Sidebar() {
   const {
     sidebarCollapsed,
     setComposeOpen,
+    setMobileView,
   } = useUIStore();
 
   // Calculate real unread counts
@@ -40,29 +41,29 @@ export function Sidebar() {
   return (
     <motion.aside
       initial={false}
-      animate={{ width: sidebarCollapsed ? 72 : 260 }}
+      animate={{ width: sidebarCollapsed ? 72 : 280 }}
       transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-      className="h-full flex flex-col bg-surface-0 border-r-2 border-border-default z-20 pt-4"
+      className="h-full flex flex-col bg-surface-0/70 backdrop-blur-md z-20 pt-4"
       aria-label="Mail navigation"
     >
       {/* Compose Button */}
-      <div className={`px-4 mb-8 ${sidebarCollapsed ? 'flex justify-center' : ''}`}>
+      <div className={`px-5 mb-10 ${sidebarCollapsed ? 'flex justify-center' : ''}`}>
         <button
           onClick={() => setComposeOpen(true)}
-          className={`btn-brutalist ${
+          className={`${
             sidebarCollapsed
-              ? 'w-14 h-14 flex items-center justify-center rounded-2xl'
-              : 'w-full flex items-center gap-3 px-6 py-4 rounded-3xl'
-          } bg-chicane-orange text-white font-bold transition-all shadow-[4px_4px_0px_var(--brutalist-shadow-color)] hover:shadow-[6px_6px_0px_var(--brutalist-shadow-color)] hover:-translate-y-[2px]`}
+              ? 'w-16 h-16 flex items-center justify-center rounded-2xl'
+              : 'w-full flex items-center gap-4 px-8 py-5 rounded-3xl'
+          } bg-chicane-orange text-white font-bold transition-all border border-border-subtle shadow-md hover:shadow-lg hover:-translate-y-[1px] truncate`}
           aria-label="Compose new email"
         >
-          <PenSquare className="w-5 h-5" />
-          {!sidebarCollapsed && <span className="text-base tracking-wide">Compose</span>}
+          <PenSquare className="w-8 h-8 flex-shrink-0" />
+          {!sidebarCollapsed && <span className="text-xl tracking-wide whitespace-nowrap overflow-hidden">Compose</span>}
         </button>
       </div>
 
       {/* Folders */}
-      <nav className="flex-1 px-3 space-y-1 overflow-y-auto" aria-label="Email folders">
+      <nav className="flex-1 px-4 space-y-4 overflow-y-auto" aria-label="Email folders">
         {folders.map(folder => {
           const Icon = iconMap[folder.icon] || Inbox;
           const count = getCount(folder.id);
@@ -71,18 +72,21 @@ export function Sidebar() {
           return (
             <button
               key={folder.id}
-              onClick={() => setFolder(folder.id)}
-              className={`w-full flex items-center ${sidebarCollapsed ? 'justify-center rounded-2xl mx-auto w-12' : 'justify-between rounded-r-full pr-4 pl-6'} gap-2 py-2.5 border-2 transition-all duration-100 ${
+              onClick={() => {
+                setFolder(folder.id);
+                setMobileView('list');
+              }}
+              className={`w-full flex items-center ${sidebarCollapsed ? 'justify-center rounded-2xl mx-auto w-16' : 'justify-between rounded-r-3xl pr-5 pl-7'} gap-5 py-4 border transition-all duration-100 ${
                 isActive
-                  ? 'bg-chicane-orange-glow text-chicane-orange border-chicane-orange font-bold shadow-[2px_2px_0px_var(--color-chicane-orange)] -translate-y-[1px]'
-                  : 'text-text-primary border-transparent hover:border-border-default hover:bg-surface-1 hover:shadow-[2px_2px_0px_var(--brutalist-shadow-color)] hover:-translate-y-[1px]'
+                  ? 'bg-chicane-orange-glow text-chicane-orange border-chicane-orange font-bold shadow-sm -translate-y-[1px]'
+                  : 'text-text-primary border-transparent hover:border-border-subtle hover:bg-surface-1 hover:shadow-sm hover:-translate-y-[1px]'
               }`}
               aria-current={isActive ? 'page' : undefined}
               title={sidebarCollapsed ? folder.name : undefined}
             >
-              <div className="flex items-center gap-3">
-                <Icon className="w-5 h-5 flex-shrink-0" />
-                {!sidebarCollapsed && <span className="text-[15px]">{folder.name}</span>}
+              <div className="flex items-center gap-3 min-w-0">
+                <Icon className="w-7 h-7 flex-shrink-0" />
+                {!sidebarCollapsed && <span className="text-lg whitespace-nowrap overflow-hidden text-ellipsis">{folder.name}</span>}
               </div>
               {!sidebarCollapsed && count > 0 && (
                 <Badge count={count} size="sm" />
@@ -97,22 +101,23 @@ export function Sidebar() {
         {/* Labels section */}
         {!sidebarCollapsed && (
           <>
-            <div className="pt-6 pb-2 px-3">
-              <span className="text-xs font-bold text-text-primary uppercase tracking-wider flex items-center gap-2">
-                <Tag className="w-4 h-4" />
+            <div className="pt-10 pb-4 px-4">
+              <span className="text-sm font-bold text-text-primary uppercase tracking-wider flex items-center gap-2 whitespace-nowrap overflow-hidden">
+                <Tag className="w-7 h-7 flex-shrink-0" />
                 Labels
               </span>
             </div>
             {labels.map(label => (
               <button
                 key={label.id}
-                className="w-full flex items-center gap-3 pr-4 pl-6 py-2 border-2 border-transparent hover:border-border-default text-text-primary hover:bg-surface-1 hover:shadow-[2px_2px_0px_var(--brutalist-shadow-color)] hover:-translate-y-[1px] transition-all rounded-r-full"
+                onClick={() => setMobileView('list')}
+                className="w-full flex items-center gap-5 pr-5 pl-7 py-4 border border-transparent hover:border-border-subtle text-text-primary hover:bg-surface-1 hover:shadow-sm hover:-translate-y-[1px] transition-all rounded-r-3xl min-w-0"
               >
                 <span
-                  className="w-3 h-3 border-2 border-border-default flex-shrink-0"
+                  className="w-4 h-4 rounded-full border border-border-subtle flex-shrink-0"
                   style={{ backgroundColor: `var(--color-label-${label.color})` }}
                 />
-                <span className="text-[15px]">{label.name}</span>
+                <span className="text-lg whitespace-nowrap overflow-hidden text-ellipsis">{label.name}</span>
               </button>
             ))}
           </>

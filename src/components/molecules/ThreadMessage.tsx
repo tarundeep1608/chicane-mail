@@ -41,35 +41,35 @@ export function ThreadMessage({ email, isLast, onReply }: ThreadMessageProps) {
 
   return (
     <article
-      className={`border-2 border-border-default mb-4 shadow-[4px_4px_0px_var(--brutalist-shadow-color)] transition-all duration-200 ${
+      className={`rounded-3xl border border-border-subtle mb-6 shadow-md transition-all duration-200 overflow-hidden ${
         isLast ? 'bg-surface-1' : 'bg-surface-0 opacity-80 hover:opacity-100'
       }`}
     >
       {/* Header */}
       <button
         onClick={() => setIsCollapsed(!isCollapsed)}
-        className="w-full flex items-center gap-4 px-6 py-4 text-left hover:bg-surface-hover/50 transition-colors border-b-2 border-transparent focus-visible:border-chicane-orange"
+        className="w-full flex items-center gap-6 px-10 py-8 text-left hover:bg-surface-hover/50 transition-colors focus-visible:outline focus-visible:outline-chicane-orange"
         aria-expanded={!isCollapsed}
       >
-        <Avatar contact={email.from} size="md" showStatus />
+        <Avatar contact={email.from} size="lg" showStatus />
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
-            <span className="text-sm font-semibold text-text-primary truncate">
+            <span className="text-lg font-bold text-text-primary truncate">
               {email.from.name}
             </span>
             {email.from.isExternal && <Badge variant="external" />}
             {email.from.role && (
-              <span className="text-[11px] text-text-tertiary hidden sm:inline">
+              <span className="text-xs text-text-tertiary hidden sm:inline">
                 {email.from.role}
               </span>
             )}
           </div>
           {isCollapsed ? (
-            <p className="text-xs text-text-tertiary truncate mt-0.5">
+            <p className="text-sm text-text-tertiary truncate mt-0.5">
               {email.preview}
             </p>
           ) : (
-            <div className="text-xs text-text-tertiary mt-0.5">
+            <div className="text-base text-text-tertiary mt-0.5">
               to {email.to.map(t => t.name).join(', ')}
               {email.cc && email.cc.length > 0 && (
                 <span> · cc: {email.cc.map(c => c.name).join(', ')}</span>
@@ -78,13 +78,13 @@ export function ThreadMessage({ email, isLast, onReply }: ThreadMessageProps) {
           )}
         </div>
         <div className="flex items-center gap-2 flex-shrink-0">
-          <time className="text-[11px] text-text-tertiary font-mono">
+          <time className="text-xs text-text-tertiary font-mono">
             {formattedDate}
           </time>
           {isCollapsed ? (
-            <ChevronDown className="w-4 h-4 text-text-tertiary" />
+            <ChevronDown className="w-5 h-5 text-text-tertiary" />
           ) : (
-            <ChevronUp className="w-4 h-4 text-text-tertiary" />
+            <ChevronUp className="w-5 h-5 text-text-tertiary" />
           )}
         </div>
       </button>
@@ -100,13 +100,13 @@ export function ThreadMessage({ email, isLast, onReply }: ThreadMessageProps) {
           >
             {/* Email content */}
             <div
-              className="email-body px-6 py-4 border-t-2 border-border-default"
+              className="email-body px-10 py-8 border-t border-border-subtle"
               dangerouslySetInnerHTML={{ __html: sanitizedBody }}
             />
 
             {/* Attachments */}
             {email.attachments.length > 0 && (
-              <div className="px-4 pb-3">
+              <div className="px-10 pb-6">
                 <div className="flex flex-wrap gap-2">
                   {email.attachments.map(att => (
                     <AttachmentChip key={att.id} attachment={att} />
@@ -117,15 +117,15 @@ export function ThreadMessage({ email, isLast, onReply }: ThreadMessageProps) {
 
             {/* Reactions */}
             {(email.reactions.length > 0 || showReactions) && (
-              <div className="px-6 pb-4 flex items-center gap-2 flex-wrap">
+              <div className="px-10 pb-8 flex items-center gap-3 flex-wrap">
                 {email.reactions.map(reaction => (
                   <button
                     key={reaction.emoji}
                     onClick={() => handleReaction(reaction.emoji)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1 text-sm border-2 transition-all duration-150 shadow-[2px_2px_0px_var(--brutalist-shadow-color)] hover:-translate-y-[1px] hover:shadow-[3px_3px_0px_var(--brutalist-shadow-color)] active:translate-y-[1px] active:shadow-none ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 text-sm rounded-full border transition-all duration-150 shadow-sm hover:-translate-y-[1px] hover:shadow-md active:translate-y-[1px] active:shadow-none ${
                       reaction.users.includes('currentUser')
-                        ? 'bg-chicane-orange text-white border-border-default'
-                        : 'bg-surface-2 border-border-default text-text-primary'
+                        ? 'bg-chicane-orange text-white border-chicane-orange'
+                        : 'bg-surface-2 border-border-subtle text-text-primary'
                     }`}
                   >
                     <span>{reaction.emoji}</span>
@@ -137,7 +137,7 @@ export function ThreadMessage({ email, isLast, onReply }: ThreadMessageProps) {
                 <div className="relative">
                   <button
                     onClick={() => setShowReactions(!showReactions)}
-                    className="inline-flex items-center justify-center w-8 h-8 border-2 border-border-default bg-surface-2 text-text-primary shadow-[2px_2px_0px_var(--brutalist-shadow-color)] hover:bg-surface-3 hover:-translate-y-[1px] transition-all"
+                    className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-border-subtle bg-surface-2 text-text-primary shadow-sm hover:bg-surface-3 hover:-translate-y-[1px] transition-all hover:shadow-md"
                     aria-label="Add reaction"
                   >
                     <SmilePlus className="w-4 h-4" />
@@ -149,7 +149,7 @@ export function ThreadMessage({ email, isLast, onReply }: ThreadMessageProps) {
                         initial={{ opacity: 0, scale: 0.9, y: 4 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.9, y: 4 }}
-                        className="absolute bottom-full left-0 mb-3 p-2 bg-surface-1 border-2 border-border-default shadow-[4px_4px_0px_var(--brutalist-shadow-color)] z-50 flex gap-1"
+                        className="absolute bottom-full left-0 mb-3 p-2 bg-surface-1 rounded-2xl border border-border-subtle shadow-lg z-50 flex gap-1"
                       >
                         {REACTION_EMOJIS.map(emoji => (
                           <button
@@ -168,27 +168,27 @@ export function ThreadMessage({ email, isLast, onReply }: ThreadMessageProps) {
             )}
 
             {/* Action bar */}
-            <div className="px-6 pb-6 pt-3 flex items-center gap-3 flex-wrap">
+            <div className="px-10 pb-10 pt-6 flex items-center gap-5 flex-wrap">
               <button
                 onClick={onReply}
-                className="btn-brutalist inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-text-primary bg-surface-2 hover:bg-surface-3 rounded-xl shadow-[3px_3px_0px_var(--brutalist-shadow-color)] hover:shadow-[4px_4px_0px_var(--brutalist-shadow-color)] hover:-translate-y-[1px] transition-all"
+                className="inline-flex items-center gap-3 px-6 py-3 text-base font-bold text-text-primary bg-surface-2 hover:bg-surface-3 rounded-2xl border border-border-subtle shadow-sm hover:shadow-md hover:-translate-y-[1px] transition-all"
               >
-                <Reply className="w-4 h-4" />
+                <Reply className="w-5 h-5" />
                 Reply
               </button>
-              <button className="btn-brutalist inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-text-primary bg-surface-2 hover:bg-surface-3 rounded-xl shadow-[3px_3px_0px_var(--brutalist-shadow-color)] hover:shadow-[4px_4px_0px_var(--brutalist-shadow-color)] hover:-translate-y-[1px] transition-all">
-                <Forward className="w-4 h-4" />
+              <button className="inline-flex items-center gap-3 px-6 py-3 text-base font-bold text-text-primary bg-surface-2 hover:bg-surface-3 rounded-2xl border border-border-subtle shadow-sm hover:shadow-md hover:-translate-y-[1px] transition-all">
+                <Forward className="w-5 h-5" />
                 Forward
               </button>
               <button
                 onClick={() => setShowReactions(!showReactions)}
-                className="btn-brutalist inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-text-primary bg-surface-2 hover:bg-surface-3 rounded-xl shadow-[3px_3px_0px_var(--brutalist-shadow-color)] hover:shadow-[4px_4px_0px_var(--brutalist-shadow-color)] hover:-translate-y-[1px] transition-all"
+                className="inline-flex items-center gap-3 px-6 py-3 text-base font-bold text-text-primary bg-surface-2 hover:bg-surface-3 rounded-2xl border border-border-subtle shadow-sm hover:shadow-md hover:-translate-y-[1px] transition-all"
               >
-                <SmilePlus className="w-4 h-4" />
+                <SmilePlus className="w-5 h-5" />
                 React
               </button>
-              <button className="btn-brutalist inline-flex items-center justify-center w-11 h-11 text-text-primary bg-surface-2 hover:bg-surface-3 ml-auto rounded-xl shadow-[3px_3px_0px_var(--brutalist-shadow-color)] hover:shadow-[4px_4px_0px_var(--brutalist-shadow-color)] hover:-translate-y-[1px] transition-all">
-                <MoreHorizontal className="w-5 h-5" />
+              <button className="inline-flex items-center justify-center w-12 h-12 text-text-primary bg-surface-2 hover:bg-surface-3 ml-auto rounded-full border border-border-subtle shadow-sm hover:shadow-md hover:-translate-y-[1px] transition-all">
+                <MoreHorizontal className="w-6 h-6" />
               </button>
             </div>
           </motion.div>

@@ -12,10 +12,10 @@ const iconMap = {
 };
 
 const colorMap = {
-  success: 'border-[#15803d] shadow-[4px_4px_0px_#15803d]',
-  error: 'border-[#b91c1c] shadow-[4px_4px_0px_#b91c1c]',
-  info: 'border-[#0369a1] shadow-[4px_4px_0px_#0369a1]',
-  warning: 'border-[#ca8a04] shadow-[4px_4px_0px_#ca8a04]',
+  success: 'border-[#15803d] shadow-lg',
+  error: 'border-[#b91c1c] shadow-lg',
+  info: 'border-[#0369a1] shadow-lg',
+  warning: 'border-[#ca8a04] shadow-lg',
 };
 
 const iconColorMap = {
@@ -44,13 +44,13 @@ export function ToastContainer() {
               animate={{ x: 0, opacity: 1, scale: 1 }}
               exit={{ x: 100, opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className={`bg-surface-0 border-2 p-4 flex items-start gap-3 transition-all ${colorMap[toast.type]}`}
+              className={`bg-surface-0/90 backdrop-blur-md rounded-2xl border p-4 flex items-start gap-3 transition-all ${colorMap[toast.type]}`}
             >
-              <Icon className={`w-5 h-5 flex-shrink-0 ${iconColorMap[toast.type]}`} />
+              <Icon className={`w-6 h-6 flex-shrink-0 ${iconColorMap[toast.type]}`} />
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-bold text-text-primary">{toast.title}</p>
+                <p className="text-base font-bold text-text-primary">{toast.title}</p>
                 {toast.message && (
-                  <p className="text-xs text-text-secondary mt-0.5">{toast.message}</p>
+                  <p className="text-sm text-text-secondary mt-0.5">{toast.message}</p>
                 )}
                 {toast.action && (
                   <button
@@ -58,7 +58,7 @@ export function ToastContainer() {
                       toast.action!.onClick();
                       removeToast(toast.id);
                     }}
-                    className="text-xs font-bold text-chicane-orange hover:text-chicane-orange-light mt-1 transition-colors underline"
+                    className="text-sm font-bold text-chicane-orange hover:text-chicane-orange-light mt-1 transition-colors underline"
                   >
                     {toast.action.label}
                   </button>

@@ -74,14 +74,7 @@ export const useUIStore = create<UIState>((set) => ({
   shortcutsModalOpen: false,
   setShortcutsModalOpen: (open) => set({ shortcutsModalOpen: open }),
   settingsOpen: false,
-  setSettingsOpen: (open) => set(state => {
-    if (open) {
-      setTimeout(() => {
-        useUIStore.getState().addToast({ type: 'info', title: 'Settings', message: 'Settings menu coming soon!' });
-      }, 0);
-    }
-    return { settingsOpen: open };
-  }),
+  setSettingsOpen: (open) => set({ settingsOpen: open }),
   commandPaletteOpen: false,
   setCommandPaletteOpen: (open) => set({ commandPaletteOpen: open }),
 

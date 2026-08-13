@@ -41,7 +41,7 @@ export function Tachometer({ rpm, isRedline, wpm, size = 48 }: TachometerProps) 
 
   return (
     <div
-      className={`relative inline-flex items-center justify-center p-1.5 border-2 border-border-default bg-surface-1 shadow-[2px_2px_0px_var(--brutalist-shadow-color)] ${isRedline ? 'redline-pulse' : ''}`}
+      className={`relative inline-flex items-center justify-center p-1.5 rounded-full border border-border-subtle bg-surface-1 shadow-sm ${isRedline ? 'redline-pulse' : ''}`}
       title={`${wpm} WPM / ${Math.round(rpm)} RPM`}
     >
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>

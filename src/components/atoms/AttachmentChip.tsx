@@ -28,7 +28,7 @@ export function AttachmentChip({ attachment, onClick }: AttachmentChipProps) {
   return (
     <button
       onClick={onClick}
-      className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs border-2 border-border-default shadow-[2px_2px_0px_var(--brutalist-shadow-color)] transition-all duration-150 hover:-translate-y-[2px] hover:-translate-x-[2px] hover:shadow-[4px_4px_0px_var(--brutalist-shadow-color)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none ${config.color}`}
+      className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs rounded-full border border-border-subtle shadow-sm transition-all duration-150 hover:-translate-y-[1px] hover:shadow-md ${config.color}`}
       title={`${attachment.name} (${formatSize(attachment.size)})`}
     >
       <Icon className="w-4 h-4 flex-shrink-0" />

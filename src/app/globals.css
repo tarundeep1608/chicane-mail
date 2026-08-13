@@ -81,7 +81,6 @@
   --theme-orange-light: #F6542A;
   --theme-orange-glow: rgba(228, 61, 18, 0.15);
 
-  --brutalist-shadow-color: #1A1A1A;
 }
 
 [data-theme="dark"] {
@@ -106,7 +105,6 @@
   --theme-orange-light: #F6542A;
   --theme-orange-glow: rgba(228, 61, 18, 0.25);
 
-  --brutalist-shadow-color: #F5F4EF;
 }
 
 /* ─── Base Styles ─────────────────────────────────────────────────────────── */
@@ -127,49 +125,10 @@ body {
   background-color: var(--color-surface-0);
   color: var(--color-text-primary);
   overflow: hidden;
-  height: 100vh;
+  height: 100dvh;
 }
 
-/* ─── Neo-Brutalist Utilities ─────────────────────────────────────────────── */
-
-.brutalist-border {
-  border: 2px solid var(--color-border-default);
-}
-
-.brutalist-border-thick {
-  border: 3px solid var(--color-border-default);
-}
-
-.brutalist-shadow {
-  box-shadow: 4px 4px 0px var(--brutalist-shadow-color);
-}
-
-.brutalist-shadow-sm {
-  box-shadow: 2px 2px 0px var(--brutalist-shadow-color);
-}
-
-.brutalist-shadow-hover {
-  box-shadow: 2px 2px 0px var(--brutalist-shadow-color);
-  transform: translate(2px, 2px);
-}
-
-.btn-brutalist {
-  border: 2px solid var(--color-border-default);
-  box-shadow: 3px 3px 0px var(--brutalist-shadow-color);
-  transition: all 0.15s ease;
-  position: relative;
-  font-weight: 600;
-}
-
-.btn-brutalist:hover {
-  box-shadow: 1px 1px 0px var(--brutalist-shadow-color);
-  transform: translate(2px, 2px);
-}
-
-.btn-brutalist:active {
-  box-shadow: 0px 0px 0px var(--brutalist-shadow-color);
-  transform: translate(3px, 3px);
-}
+/* ─── Neo-Brutalist Utilities Removed ─────────────────────────────────────── */
 
 /* ─── Custom Scrollbar ────────────────────────────────────────────────────── */
 
@@ -186,7 +145,7 @@ body {
 ::-webkit-scrollbar-thumb {
   background: var(--color-chicane-orange);
   border-left: 2px solid var(--color-border-default);
-  border-radius: 0; /* Brutalism typically avoids border radius */
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -289,19 +248,21 @@ body {
 
 .email-body pre {
   background: var(--color-surface-1);
-  border: 2px solid var(--color-border-default);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 12px;
   padding: 1.25rem;
   overflow-x: auto;
   margin: 1rem 0;
   font-family: var(--font-mono);
   font-size: 0.9rem;
   line-height: 1.5;
-  box-shadow: 3px 3px 0px var(--brutalist-shadow-color);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }
 
 .email-body code {
   background: var(--color-surface-2);
-  border: 1px solid var(--color-border-default);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 4px;
   padding: 0.2rem 0.5rem;
   font-family: var(--font-mono);
   font-size: 0.9em;
@@ -319,13 +280,15 @@ body {
   width: 100%;
   border-collapse: collapse;
   margin: 1rem 0;
-  border: 2px solid var(--color-border-default);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 8px;
+  overflow: hidden;
 }
 
 .email-body th, .email-body td {
   text-align: left;
   padding: 0.75rem 1rem;
-  border: 2px solid var(--color-border-default);
+  border: 1px solid var(--color-border-subtle);
 }
 
 .email-body th {
@@ -350,9 +313,8 @@ body {
 
 .email-body a {
   color: var(--color-chicane-orange);
-  text-decoration: none;
+  text-decoration: underline;
   font-weight: 600;
-  border-bottom: 2px solid var(--color-chicane-orange);
   transition: all 0.2s;
 }
 

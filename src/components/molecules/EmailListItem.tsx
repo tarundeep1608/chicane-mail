@@ -30,7 +30,7 @@ export function EmailListItem({ thread, isSelected, onSelect, onStar }: EmailLis
       tabIndex={0}
       aria-label={`Email from ${sender.name}: ${thread.subject}`}
       aria-selected={isSelected}
-      className={`group relative flex gap-4 px-6 py-5 cursor-pointer border-b-2 border-border-default transition-colors duration-150 ${
+      className={`group relative flex gap-6 px-10 py-8 cursor-pointer rounded-3xl border border-border-subtle shadow-sm hover:shadow-md transition-all duration-200 ${
         isSelected
           ? 'bg-chicane-orange-glow border-l-4 border-l-chicane-orange'
           : thread.isRead
@@ -48,15 +48,15 @@ export function EmailListItem({ thread, isSelected, onSelect, onStar }: EmailLis
         {/* Top row: sender + time */}
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <span className={`text-sm truncate ${thread.isRead ? 'text-text-secondary font-normal' : 'text-text-primary font-semibold'}`}>
+            <span className={`text-lg truncate ${thread.isRead ? 'text-text-secondary font-normal' : 'text-text-primary font-bold'}`}>
               {sender.name}
             </span>
             {sender.isExternal && <Badge variant="external" />}
             {thread.isPinned && (
-              <Pin className="w-3 h-3 text-chicane-orange flex-shrink-0" />
+              <Pin className="w-4 h-4 text-chicane-orange flex-shrink-0" />
             )}
           </div>
-          <span className="text-[11px] text-text-tertiary flex-shrink-0 tabular-nums font-mono">
+          <span className="text-xs text-text-tertiary flex-shrink-0 tabular-nums font-mono">
             {timeAgo}
           </span>
         </div>
@@ -64,20 +64,20 @@ export function EmailListItem({ thread, isSelected, onSelect, onStar }: EmailLis
         {/* Subject */}
         <div className="flex items-center gap-2 mt-1">
           {!thread.isRead && (
-            <span className="w-2.5 h-2.5 bg-chicane-orange border-2 border-border-default flex-shrink-0" />
+            <span className="w-3 h-3 bg-chicane-orange rounded-full flex-shrink-0" />
           )}
-          <span className={`text-sm truncate ${thread.isRead ? 'text-text-secondary' : 'text-text-primary font-medium'}`}>
+          <span className={`text-lg truncate ${thread.isRead ? 'text-text-secondary' : 'text-text-primary font-medium'}`}>
             {thread.subject}
           </span>
         </div>
 
         {/* Preview */}
-        <p className="text-xs text-text-tertiary truncate leading-relaxed">
+        <p className="text-base text-text-tertiary truncate leading-relaxed">
           {thread.snippet}
         </p>
 
         {/* Bottom row: labels + meta */}
-        <div className="flex items-center gap-2 pt-1.5 flex-wrap">
+        <div className="flex items-center gap-3 pt-3 flex-wrap">
           {(thread.priority === 'critical' || thread.priority === 'high') && (
             <Badge variant="priority" label={thread.priority} />
           )}
@@ -85,13 +85,13 @@ export function EmailListItem({ thread, isSelected, onSelect, onStar }: EmailLis
             <Badge key={label.id} variant="label" label={label.name} color={label.color} />
           ))}
           {thread.attachmentCount > 0 && (
-            <span className="inline-flex items-center gap-0.5 text-[11px] text-text-tertiary">
-              <Paperclip className="w-3 h-3" />
+            <span className="inline-flex items-center gap-1 text-xs text-text-tertiary font-bold">
+              <Paperclip className="w-3.5 h-3.5" />
               {thread.attachmentCount}
             </span>
           )}
           {thread.emails.length > 1 && (
-            <span className="text-[11px] text-text-tertiary font-mono">
+            <span className="text-xs text-text-tertiary font-mono font-bold">
               {thread.emails.length} msgs
             </span>
           )}
@@ -107,7 +107,7 @@ export function EmailListItem({ thread, isSelected, onSelect, onStar }: EmailLis
         }`}
         aria-label={thread.isStarred ? 'Unstar' : 'Star'}
       >
-        <Star className="w-5 h-5" fill={thread.isStarred ? 'currentColor' : 'none'} strokeWidth={thread.isStarred ? 2 : 2.5} />
+        <Star className="w-6 h-6" fill={thread.isStarred ? 'currentColor' : 'none'} strokeWidth={thread.isStarred ? 2 : 2.5} />
       </button>
     </motion.article>
   );

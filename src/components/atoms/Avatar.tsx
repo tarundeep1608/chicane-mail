@@ -9,15 +9,15 @@ interface AvatarProps {
 }
 
 const sizeClasses = {
-  sm: 'w-8 h-8 text-xs',
-  md: 'w-10 h-10 text-sm',
-  lg: 'w-12 h-12 text-base',
+  sm: 'w-10 h-10 text-sm',
+  md: 'w-12 h-12 text-base',
+  lg: 'w-14 h-14 text-lg',
 };
 
 const statusSizeClasses = {
-  sm: 'w-2.5 h-2.5',
-  md: 'w-3 h-3',
-  lg: 'w-3.5 h-3.5',
+  sm: 'w-3 h-3',
+  md: 'w-3.5 h-3.5',
+  lg: 'w-4 h-4',
 };
 
 const statusColors: Record<string, string> = {
@@ -59,14 +59,14 @@ export function Avatar({ contact, size = 'md', showStatus = false }: AvatarProps
   return (
     <div className="relative inline-flex flex-shrink-0">
       <div
-        className={`${sizeClasses[size]} ${colorClass} flex items-center justify-center font-bold text-white border-2 border-border-default shadow-[2px_2px_0px_var(--brutalist-shadow-color)]`}
+        className={`${sizeClasses[size]} ${colorClass} flex items-center justify-center font-bold text-white rounded-full border border-border-subtle shadow-md`}
         aria-label={contact.name}
       >
         {initials}
       </div>
       {showStatus && (
         <span
-          className={`absolute -bottom-1 -right-1 ${statusSizeClasses[size]} ${statusColors[contact.status]} rounded-none border-2 border-border-default shadow-[1px_1px_0px_var(--brutalist-shadow-color)] z-10`}
+          className={`absolute -bottom-1 -right-1 ${statusSizeClasses[size]} ${statusColors[contact.status]} rounded-full border-2 border-surface-0 shadow-sm z-10`}
           aria-label={`Status: ${contact.status}`}
         />
       )}

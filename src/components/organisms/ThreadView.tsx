@@ -6,22 +6,17 @@ import { useUIStore } from '@/store/uiStore';
 import { useAIStore } from '@/store/aiStore';
 import { ThreadMessage } from '@/components/molecules/ThreadMessage';
 import { ComposeBar } from '@/components/molecules/ComposeBar';
+import { ThreadActionsBar } from '@/components/molecules/ThreadActionsBar';
 import { Badge } from '@/components/atoms';
 import { summarizeThread, generateSmartReplies } from '@/services/ai-service';
-import {
-  ArrowLeft, Star, Archive, Trash2, MoreHorizontal,
-  Sparkles, Zap, Pin, MailOpen, Mail, Tag,
-} from 'lucide-react';
+import { ArrowLeft, Sparkles, Zap } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { labels } from '@/data/mockData';
 
 export function ThreadView() {
   const { selectedThreadId, selectThread, threads, starThread, archiveThread, deleteThread, pinThread, markThreadAsUnread, toggleLabel } = useEmailStore();
-  const { addToast, replyingToEmailId, setReplyingToEmailId, setComposeData, setComposeOpen } = useUIStore();
+  const { addToast, replyingToEmailId, setReplyingToEmailId, setComposeData, setComposeOpen, setMobileView } = useUIStore();
   const { summaries, setSummary, smartReplies, setSmartReplies } = useAIStore();
 
-  const [showActions, setShowActions] = useState(false);
-  const [showLabelMenu, setShowLabelMenu] = useState(false);
   const [isShaking, setIsShaking] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -65,14 +60,14 @@ export function ThreadView() {
   if (!thread) {
     return (
       <div className="h-full flex flex-col items-center justify-center text-center px-8">
-        <div className="w-24 h-24 border-2 border-border-default bg-surface-2 shadow-[4px_4px_0px_var(--brutalist-shadow-color)] flex items-center justify-center mb-8">
+        <div className="w-24 h-24 rounded-3xl border border-border-subtle bg-surface-2 shadow-md flex items-center justify-center mb-8">
           <svg width="48" height="48" viewBox="0 0 256 256" fill="none">
             <path d="M180 60 H 140 C 110 60 110 110 80 110 H 60" stroke="currentColor" strokeWidth="24" strokeLinecap="round" className="text-text-tertiary"/>
           </svg>
         </div>
         <h2 className="text-xl font-bold text-text-primary mb-2">Select an email</h2>
         <p className="text-base text-text-secondary max-w-sm">
-          Choose a thread from the inbox to view the conversation. Use <kbd className="px-2 py-1 bg-surface-3 text-sm font-bold border-2 border-border-default shadow-[2px_2px_0px_var(--brutalist-shadow-color)] mx-1">j</kbd> / <kbd className="px-2 py-1 bg-surface-3 text-sm font-bold border-2 border-border-default shadow-[2px_2px_0px_var(--brutalist-shadow-color)] mx-1">k</kbd> to navigate.
+          Choose a thread from the inbox to view the conversation. Use <kbd className="px-2 py-1 bg-surface-3 text-sm font-bold rounded-md border border-border-subtle shadow-sm mx-1">j</kbd> / <kbd className="px-2 py-1 bg-surface-3 text-sm font-bold rounded-md border border-border-subtle shadow-sm mx-1">k</kbd> to navigate.
         </p>
       </div>
     );
@@ -145,163 +140,53 @@ export function ThreadView() {
       aria-label={`Thread: ${thread.subject}`}
     >
       {/* Header */}
-      <header className="flex items-center justify-between px-6 h-16 border-b-2 border-border-default flex-shrink-0">
+      <header className="flex items-center justify-between px-8 h-20 border-b border-border-subtle flex-shrink-0">
         <div className="flex items-center gap-4 min-w-0">
           <button
-            onClick={() => selectThread(null)}
-            className="lg:hidden w-10 h-10 flex items-center justify-center border-2 border-transparent hover:border-border-default hover:bg-surface-2 hover:shadow-[2px_2px_0px_var(--brutalist-shadow-color)] hover:-translate-y-[1px] transition-all text-text-primary"
+            onClick={() => {
+              selectThread(null);
+              setMobileView('list');
+            }}
+            className="w-10 h-10 flex items-center justify-center rounded-full border border-transparent hover:border-border-subtle hover:bg-surface-2 hover:shadow-md hover:-translate-y-[1px] transition-all text-text-primary"
             aria-label="Back to inbox"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
           <div className="min-w-0">
-            <h2 className="text-base font-bold text-text-primary truncate">
+            <h2 className="text-lg sm:text-xl font-bold text-text-primary truncate">
               {thread.subject}
             </h2>
-            <div className="flex items-center gap-1.5 mt-0.5">
+            <div className="flex items-center gap-2 mt-1">
               {thread.labels.map(l => (
                 <Badge key={l.id} variant="label" label={l.name} color={l.color} />
               ))}
               {(thread.priority === 'critical' || thread.priority === 'high') && (
                 <Badge variant="priority" label={thread.priority} />
               )}
-              <span className="text-[11px] text-text-tertiary font-mono">
+              <span className="text-xs sm:text-sm text-text-tertiary font-mono font-bold">
                 {thread.emails.length} message{thread.emails.length !== 1 ? 's' : ''}
               </span>
             </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 flex-shrink-0">
-          {/* Summarize */}
-          <button
-            onClick={handleSummarize}
-            disabled={summary?.loading}
-            className="btn-brutalist inline-flex items-center gap-2 px-3 h-10 text-sm font-bold text-text-primary bg-surface-2 hover:bg-surface-3 transition-all disabled:opacity-50"
-            title="AI Summary"
-          >
-            {summary?.loading ? (
-              <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1, ease: 'linear' }}>
-                <Sparkles className="w-4 h-4 text-chicane-orange" />
-              </motion.div>
-            ) : (
-              <Sparkles className="w-4 h-4 text-chicane-orange" />
-            )}
-            <span className="hidden sm:inline">Summarize</span>
-          </button>
-
-          <button
-            onClick={() => starThread(thread.id)}
-            className={`w-10 h-10 flex items-center justify-center border-2 border-transparent hover:border-border-default hover:bg-surface-1 hover:shadow-[2px_2px_0px_var(--brutalist-shadow-color)] hover:-translate-y-[1px] transition-all ${thread.isStarred ? 'text-chicane-orange' : 'text-text-primary'}`}
-            aria-label={thread.isStarred ? 'Unstar' : 'Star'}
-          >
-            <Star className="w-5 h-5" fill={thread.isStarred ? 'currentColor' : 'none'} strokeWidth={thread.isStarred ? 2 : 2.5} />
-          </button>
-          <button
-            onClick={() => pinThread(thread.id)}
-            className={`w-10 h-10 flex items-center justify-center border-2 border-transparent hover:border-border-default hover:bg-surface-1 hover:shadow-[2px_2px_0px_var(--brutalist-shadow-color)] hover:-translate-y-[1px] transition-all ${thread.isPinned ? 'text-chicane-orange' : 'text-text-primary'}`}
-            aria-label={thread.isPinned ? 'Unpin' : 'Pin'}
-          >
-            <Pin className="w-5 h-5" />
-          </button>
-
-          {/* Label Menu */}
-          <div className="relative">
-            <button
-              onClick={() => setShowLabelMenu(!showLabelMenu)}
-              className="w-10 h-10 flex items-center justify-center border-2 border-transparent hover:border-border-default hover:bg-surface-1 hover:shadow-[2px_2px_0px_var(--brutalist-shadow-color)] hover:-translate-y-[1px] transition-all text-text-primary"
-              aria-label="Labels"
-            >
-              <Tag className="w-5 h-5" />
-            </button>
-            <AnimatePresence>
-              {showLabelMenu && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95, y: 4 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95, y: 4 }}
-                  className="absolute right-0 top-full mt-1 w-48 bg-surface-1 border-2 border-border-default shadow-[4px_4px_0px_var(--brutalist-shadow-color)] z-50 py-2"
-                >
-                  <div className="px-3 pb-2 mb-2 border-b-2 border-border-default text-xs font-bold text-text-tertiary">Apply Label</div>
-                  {labels.map(label => {
-                    const hasLabel = thread.labels.some(l => l.id === label.id);
-                    return (
-                      <button
-                        key={label.id}
-                        onClick={() => {
-                          toggleLabel(thread.id, label);
-                          addToast({ type: 'success', title: 'Labels updated' });
-                        }}
-                        className="w-full flex items-center justify-between px-4 py-2 hover:bg-surface-hover text-sm font-medium transition-colors"
-                      >
-                        <div className="flex items-center gap-2">
-                          <span className={`w-3 h-3 rounded-full bg-label-${label.color}`} />
-                          {label.name}
-                        </div>
-                        {hasLabel && <span className="text-chicane-orange font-bold text-xs">✓</span>}
-                      </button>
-                    );
-                  })}
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          <button
-            onClick={handleArchive}
-            className="w-10 h-10 flex items-center justify-center border-2 border-transparent hover:border-border-default hover:bg-surface-1 hover:shadow-[2px_2px_0px_var(--brutalist-shadow-color)] hover:-translate-y-[1px] transition-all text-text-primary"
-            aria-label="Archive"
-          >
-            <Archive className="w-5 h-5" />
-          </button>
-          <button
-            onClick={handleDelete}
-            className="w-10 h-10 flex items-center justify-center border-2 border-transparent hover:border-border-default hover:bg-[#b91c1c] hover:text-white hover:shadow-[2px_2px_0px_var(--brutalist-shadow-color)] hover:-translate-y-[1px] transition-all text-text-primary"
-            aria-label="Delete"
-          >
-            <Trash2 className="w-5 h-5" />
-          </button>
-
-          {/* More actions */}
-          <div className="relative">
-            <button
-              onClick={() => setShowActions(!showActions)}
-              className="w-10 h-10 flex items-center justify-center border-2 border-transparent hover:border-border-default hover:bg-surface-1 hover:shadow-[2px_2px_0px_var(--brutalist-shadow-color)] hover:-translate-y-[1px] transition-all text-text-primary"
-              aria-label="More actions"
-            >
-              <MoreHorizontal className="w-4 h-4" />
-            </button>
-            <AnimatePresence>
-              {showActions && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95, y: 4 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.95, y: 4 }}
-                  className="absolute right-0 top-full mt-1 w-48 glass rounded-xl border border-border-default shadow-xl z-10 overflow-hidden"
-                >
-                  <button
-                    onClick={() => {
-                      markThreadAsUnread(thread.id);
-                      setShowActions(false);
-                      addToast({ type: 'info', title: 'Marked as unread' });
-                    }}
-                    className="w-full flex items-center gap-2 px-3 py-2 text-sm text-text-secondary hover:text-text-primary hover:bg-surface-hover transition-colors"
-                  >
-                    <Mail className="w-4 h-4" />
-                    Mark as Unread
-                  </button>
-                  <button
-                    onClick={() => setShowActions(false)}
-                    className="w-full flex items-center gap-2 px-3 py-2 text-sm text-text-secondary hover:text-text-primary hover:bg-surface-hover transition-colors"
-                  >
-                    <MailOpen className="w-4 h-4" />
-                    Mark as Read
-                  </button>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-        </div>
+        <ThreadActionsBar
+          thread={thread}
+          summaryLoading={summary?.loading}
+          onSummarize={handleSummarize}
+          onStar={() => starThread(thread.id)}
+          onPin={() => pinThread(thread.id)}
+          onToggleLabel={(label) => {
+            toggleLabel(thread.id, label);
+            addToast({ type: 'success', title: 'Labels updated' });
+          }}
+          onArchive={handleArchive}
+          onDelete={handleDelete}
+          onMarkUnread={() => {
+            markThreadAsUnread(thread.id);
+            addToast({ type: 'info', title: 'Marked as unread' });
+          }}
+        />
       </header>
 
       {/* AI Summary */}
@@ -311,13 +196,13 @@ export function ThreadView() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="mx-6 mt-4 p-4 bg-chicane-orange-glow border-2 border-chicane-orange shadow-[4px_4px_0px_var(--color-chicane-orange)]"
+            className="mx-8 mt-6 p-5 rounded-3xl bg-chicane-orange-glow border border-chicane-orange shadow-md"
           >
-            <div className="flex items-start gap-2">
-              <Sparkles className="w-4 h-4 text-chicane-orange flex-shrink-0 mt-0.5" />
+            <div className="flex items-start gap-3">
+              <Sparkles className="w-5 h-5 text-chicane-orange flex-shrink-0 mt-0.5" />
               <div>
-                <span className="text-[11px] font-medium text-chicane-orange uppercase tracking-wider">AI Summary</span>
-                <p className="text-sm text-text-secondary mt-1 leading-relaxed">{summary.summary}</p>
+                <span className="text-xs font-bold text-chicane-orange uppercase tracking-wider">AI Summary</span>
+                <p className="text-base text-text-secondary mt-1 leading-relaxed">{summary.summary}</p>
               </div>
             </div>
           </motion.div>
@@ -325,52 +210,54 @@ export function ThreadView() {
       </AnimatePresence>
 
       {/* Messages */}
-      <div ref={scrollRef} className="flex-1 overflow-y-auto px-6 py-6 space-y-6">
-        {thread.emails.map((email, index) => (
-          <ThreadMessage
-            key={email.id}
-            email={email}
-            isLast={index === thread.emails.length - 1}
-            onReply={() => setReplyingToEmailId(email.id)}
-          />
-        ))}
+      <div ref={scrollRef} className="flex-1 overflow-y-auto px-6 sm:px-8 py-8 pb-12">
+        <div className="w-full space-y-12">
+          {thread.emails.map((email, index) => (
+            <ThreadMessage
+              key={email.id}
+              email={email}
+              isLast={index === thread.emails.length - 1}
+              onReply={() => setReplyingToEmailId(email.id)}
+            />
+          ))}
 
-        {/* Smart Replies */}
-        {replies && !replies.loading && replies.replies.length > 0 && (
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="pt-2"
-          >
-            <div className="flex items-center gap-1.5 mb-2">
-              <Zap className="w-3.5 h-3.5 text-chicane-orange" />
-              <span className="text-[11px] font-medium text-text-tertiary uppercase tracking-wider">Smart Replies</span>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              {replies.replies.map((reply, i) => (
-                <button
-                  key={i}
-                  onClick={() => handleSmartReplySelect(reply)}
-                  className="btn-brutalist px-4 py-2.5 text-sm font-medium text-text-primary bg-surface-2 hover:bg-surface-3 transition-all text-left max-w-sm"
-                >
-                  {reply}
-                </button>
-              ))}
-            </div>
-          </motion.div>
-        )}
-
-        {replies?.loading && (
-          <div className="flex items-center gap-2 py-2">
+          {/* Smart Replies */}
+          {replies && !replies.loading && replies.replies.length > 0 && (
             <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ repeat: Infinity, duration: 1, ease: 'linear' }}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="pt-2"
             >
-              <Zap className="w-3.5 h-3.5 text-chicane-orange" />
+              <div className="flex items-center gap-2 mb-3">
+                <Zap className="w-4 h-4 text-chicane-orange" />
+                <span className="text-xs font-bold text-text-tertiary uppercase tracking-wider">Smart Replies</span>
+              </div>
+              <div className="flex flex-wrap gap-4">
+                {replies.replies.map((reply, i) => (
+                  <button
+                    key={i}
+                    onClick={() => handleSmartReplySelect(reply)}
+                    className="px-5 py-3 text-base font-bold text-text-primary bg-surface-2 hover:bg-surface-3 transition-all text-left rounded-2xl border border-border-subtle shadow-sm hover:shadow-md"
+                  >
+                    {reply}
+                  </button>
+                ))}
+              </div>
             </motion.div>
-            <span className="text-xs text-text-tertiary">Generating smart replies...</span>
-          </div>
-        )}
+          )}
+
+          {replies?.loading && (
+            <div className="flex items-center gap-2 py-2">
+              <motion.div
+                animate={{ rotate: 360 }}
+                transition={{ repeat: Infinity, duration: 1, ease: 'linear' }}
+              >
+                <Zap className="w-3.5 h-3.5 text-chicane-orange" />
+              </motion.div>
+              <span className="text-xs text-text-tertiary">Generating smart replies...</span>
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Compose bar */}
@@ -396,13 +283,13 @@ export function ThreadView() {
 
       {/* Quick reply trigger */}
       {!replyingToEmailId && (
-        <div className="px-6 py-5 border-t-2 border-border-default flex-shrink-0 bg-surface-0">
+        <div className="px-8 py-6 border-t border-border-subtle flex-shrink-0 bg-surface-0">
           <button
             onClick={() => setReplyingToEmailId(thread.emails[thread.emails.length - 1].id)}
-            className="w-full text-left px-5 py-4 bg-surface-1 border-2 border-border-default hover:bg-surface-2 hover:-translate-y-[1px] shadow-[2px_2px_0px_var(--brutalist-shadow-color)] hover:shadow-[3px_3px_0px_var(--brutalist-shadow-color)] rounded-xl text-base font-bold text-text-tertiary hover:text-text-secondary transition-all cursor-text flex items-center justify-between"
+            className="w-full text-left px-6 py-5 bg-surface-1 rounded-full border border-border-subtle hover:bg-surface-2 hover:-translate-y-[1px] shadow-sm hover:shadow-md text-lg font-bold text-text-tertiary hover:text-text-secondary transition-all cursor-text flex items-center justify-between"
           >
             Reply to this thread... 
-            <kbd className="text-xs bg-surface-3 px-2 py-1 border-2 border-border-default font-mono">r</kbd>
+            <kbd className="text-sm bg-surface-3 px-3 py-1.5 rounded-md border border-border-subtle shadow-sm font-mono">r</kbd>
           </button>
         </div>
       )}

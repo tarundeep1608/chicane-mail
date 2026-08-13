@@ -24,9 +24,9 @@ const iconSizeClasses = {
 };
 
 const variantClasses = {
-  ghost: 'text-text-secondary hover:text-text-primary hover:bg-surface-hover border-2 border-transparent hover:border-border-default hover:shadow-[2px_2px_0px_var(--brutalist-shadow-color)] hover:-translate-y-[2px] hover:-translate-x-[2px]',
-  filled: 'text-text-primary bg-surface-3 border-2 border-border-default shadow-[2px_2px_0px_var(--brutalist-shadow-color)] hover:-translate-y-[1px] hover:-translate-x-[1px] hover:shadow-[3px_3px_0px_var(--brutalist-shadow-color)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none',
-  danger: 'text-text-secondary hover:text-white hover:bg-[#b91c1c] border-2 border-transparent hover:border-border-default hover:shadow-[2px_2px_0px_var(--brutalist-shadow-color)] hover:-translate-y-[2px] hover:-translate-x-[2px]',
+  ghost: 'text-text-secondary hover:text-text-primary hover:bg-surface-hover rounded-full border border-transparent hover:border-border-subtle hover:shadow-sm hover:-translate-y-[1px]',
+  filled: 'text-text-primary bg-surface-3 rounded-full border border-border-subtle shadow-sm hover:-translate-y-[1px] hover:shadow-md active:shadow-none',
+  danger: 'text-text-secondary hover:text-white hover:bg-[#b91c1c] rounded-full border border-transparent hover:border-border-subtle hover:shadow-sm hover:-translate-y-[1px]',
 };
 
 export function IconButton({
@@ -43,12 +43,12 @@ export function IconButton({
     <button
       aria-label={label}
       title={label}
-      className={`relative inline-flex items-center justify-center transition-all duration-150 ${sizeClasses[size]} ${iconSizeClasses[size]} ${variantClasses[variant]} ${active ? 'text-chicane-orange bg-chicane-orange-glow border-border-default shadow-[2px_2px_0px_var(--brutalist-shadow-color)]' : ''} disabled:opacity-40 disabled:pointer-events-none ${className}`}
+      className={`relative inline-flex items-center justify-center transition-all duration-150 ${sizeClasses[size]} ${iconSizeClasses[size]} ${variantClasses[variant]} ${active ? 'text-chicane-orange bg-chicane-orange-glow border-border-subtle shadow-sm' : ''} disabled:opacity-40 disabled:pointer-events-none ${className}`}
       {...props}
     >
       {icon}
       {badge !== undefined && badge > 0 && (
-        <span className="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 flex items-center justify-center bg-chicane-orange text-[10px] font-bold text-white px-1 border-2 border-border-default shadow-[2px_2px_0px_var(--brutalist-shadow-color)] z-10">
+        <span className="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 flex items-center justify-center bg-chicane-orange text-[10px] font-bold text-white px-1 rounded-full border border-border-subtle shadow-sm z-10">
           {badge > 9 ? '9+' : badge}
         </span>
       )}
