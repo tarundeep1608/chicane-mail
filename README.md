@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🏎️ Chicane Mail
+#  Chicane Mail
 
 **A premium, modern internal email client.**
 
@@ -17,7 +17,7 @@ Built with Next.js 16, Tailwind CSS v4, Framer Motion, Zustand, and AI-powered s
 
 ---
 
-## 🚀 Quick Start
+##  Quick Start
 
 ```bash
 # Clone the repository
@@ -35,9 +35,9 @@ Open [http://localhost:3000](http://localhost:3000) to view the application.
 
 ---
 
-## ✨ Features
+##  Features
 
-- **3-Pane Responsive Layout** — Sidebar, Inbox List, and Thread View seamlessly adapting to mobile and desktop screens.
+- **2-Pane Responsive Layout** — Sidebar, Inbox List, and Underlying Thread View seamlessly adapting to mobile and desktop screens.
 - **Optimistic State Management** — Blazing fast UI updates for actions like Star, Pin, Archive, and Delete.
 - **AI Integration** — Thread summarization, smart contextual replies, and an AI tone optimizer powered by OpenAI's `gpt-4o-mini` model.
 - **Advanced Rich Interactions** — Emoji reactions, typing speed tachometer, unread status indicators, and undo-send functionality.
@@ -46,7 +46,7 @@ Open [http://localhost:3000](http://localhost:3000) to view the application.
 
 ---
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 - **Framework:** Next.js 16 (App Router) & React 19
 - **Language:** TypeScript 5.x
@@ -58,7 +58,7 @@ Open [http://localhost:3000](http://localhost:3000) to view the application.
 
 ---
 
-## 🚧 Assumptions & Pending Functionalities
+##  Assumptions & Pending Functionalities
 
 As part of the assignment and time limitations, certain functionalities and architectural decisions have been implemented as placeholders or stubs:
 
