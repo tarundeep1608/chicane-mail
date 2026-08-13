@@ -104,7 +104,7 @@ export function TopAppBar() {
                 initial={{ opacity: 0, scale: 0.95, y: 10 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 10 }}
-                className="absolute right-0 top-full mt-3 w-72 sm:w-80 bg-surface-0/90 backdrop-blur-xl border border-border-subtle shadow-xl z-50 p-4 flex flex-col items-center rounded-3xl"
+                className="absolute right-0 top-full mt-3 w-72 sm:w-80 bg-surface-1 border border-border-subtle shadow-2xl z-50 p-4 flex flex-col items-center rounded-3xl"
               >
                 <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-chicane-orange text-white text-xl sm:text-2xl font-bold flex items-center justify-center border border-border-subtle shadow-sm mb-3">
                   TS

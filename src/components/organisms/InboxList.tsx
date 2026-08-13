@@ -45,7 +45,7 @@ export function InboxList() {
       </header>
 
       {/* Email list */}
-      <div className="flex-1 overflow-y-auto px-3 sm:px-4 py-3 sm:py-4 pb-20 space-y-2 sm:space-y-3">
+      <div className="flex-1 overflow-y-auto px-3 sm:px-4 py-3 sm:py-4 pb-20">
         {filteredThreads.length === 0 ? (
           <motion.div
             initial={{ opacity: 0 }}
@@ -65,11 +65,11 @@ export function InboxList() {
             </p>
           </motion.div>
         ) : (
-          <div role="listbox" aria-label="Email threads" className="w-full">
+          <div role="listbox" aria-label="Email threads" className="w-full flex flex-col gap-2.5 sm:gap-3">
             {/* Pinned threads */}
             {pinnedThreads.length > 0 && (
               <>
-                <div className="px-6 py-3 text-xs sm:text-sm font-bold text-text-primary uppercase tracking-wider bg-surface-1 border-b border-border-subtle flex items-center gap-2">
+                <div className="bg-transparent text-text-tertiary text-xs font-bold uppercase tracking-wider py-2 px-1 mb-1 flex items-center gap-2">
                   📌 Pinned
                 </div>
                 <AnimatePresence mode="popLayout">
@@ -91,7 +91,7 @@ export function InboxList() {
 
             {/* Regular threads */}
             {unpinnedThreads.length > 0 && pinnedThreads.length > 0 && (
-              <div className="px-6 py-3 text-xs sm:text-sm font-bold text-text-primary uppercase tracking-wider bg-surface-1 border-b border-border-subtle">
+              <div className="bg-transparent text-text-tertiary text-xs font-bold uppercase tracking-wider py-2 px-1 mb-1 flex items-center gap-2">
                 Everything Else
               </div>
             )}

@@ -43,7 +43,7 @@ export function Sidebar() {
       initial={false}
       animate={{ width: sidebarCollapsed ? 72 : 280 }}
       transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-      className="h-full flex flex-col bg-surface-0/70 backdrop-blur-md z-20 pt-4 w-full md:w-auto"
+      className="h-full flex flex-col bg-surface-0/70 backdrop-blur-md z-20 pt-4 max-md:!w-full md:w-auto"
       aria-label="Mail navigation"
     >
       {/* Mobile back button */}
@@ -76,7 +76,7 @@ export function Sidebar() {
       </div>
 
       {/* Folders */}
-      <nav className="flex-1 px-4 space-y-4 overflow-y-auto" aria-label="Email folders">
+      <nav className="flex-1 px-4 pt-2 pb-2 space-y-4 overflow-y-auto" aria-label="Email folders">
         {folders.map(folder => {
           const Icon = iconMap[folder.icon] || Inbox;
           const count = getCount(folder.id);

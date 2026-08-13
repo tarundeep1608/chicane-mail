@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Email } from '@/data/types';
 import { Avatar, Badge, AttachmentChip } from '@/components/atoms';
 import { useEmailStore } from '@/store/emailStore';
+import { useUIStore } from '@/store/uiStore';
 import { ChevronDown, ChevronUp, Reply, Forward, MoreHorizontal, SmilePlus } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { format } from 'date-fns';
@@ -20,7 +21,9 @@ const REACTION_EMOJIS = ['👍', '🔥', '🎯', '💯', '🐛', '🚀', '😱',
 export function ThreadMessage({ email, isLast, onReply }: ThreadMessageProps) {
   const [isCollapsed, setIsCollapsed] = useState(!isLast);
   const [showReactions, setShowReactions] = useState(false);
+  const [showMoreMenu, setShowMoreMenu] = useState(false);
   const { addReaction, removeReaction } = useEmailStore();
+  const { setComposeData, setComposeOpen, addToast } = useUIStore();
 
   const sanitizedBody = DOMPurify.sanitize(email.body, {
     ALLOWED_TAGS: ['p', 'br', 'strong', 'em', 'ul', 'ol', 'li', 'h3', 'h4', 'pre', 'code', 'table', 'tr', 'th', 'td', 'a', 'span', 'div', 'blockquote'],
@@ -37,6 +40,15 @@ export function ThreadMessage({ email, isLast, onReply }: ThreadMessageProps) {
       addReaction(email.id, emoji, 'currentUser');
     }
     setShowReactions(false);
+  };
+
+  const handleForward = () => {
+    setComposeData({
+      to: '',
+      subject: `Fwd: ${email.subject}`,
+      body: `\n\n---------- Forwarded message ---------\nFrom: ${email.from.name} <${email.from.email}>\nDate: ${formattedDate}\nSubject: ${email.subject}\nTo: ${email.to.map(t => t.email).join(', ')}\n\n${email.body}`,
+    });
+    setComposeOpen(true);
   };
 
   return (
@@ -176,7 +188,10 @@ export function ThreadMessage({ email, isLast, onReply }: ThreadMessageProps) {
                 <Reply className="w-5 h-5" />
                 Reply
               </button>
-              <button className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 text-sm sm:text-base font-bold text-text-primary bg-surface-2 hover:bg-surface-3 rounded-2xl border border-border-subtle shadow-sm hover:shadow-md hover:-translate-y-[1px] transition-all">
+              <button 
+                onClick={handleForward}
+                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 text-sm sm:text-base font-bold text-text-primary bg-surface-2 hover:bg-surface-3 rounded-2xl border border-border-subtle shadow-sm hover:shadow-md hover:-translate-y-[1px] transition-all"
+              >
                 <Forward className="w-5 h-5" />
                 Forward
               </button>
@@ -187,9 +202,44 @@ export function ThreadMessage({ email, isLast, onReply }: ThreadMessageProps) {
                 <SmilePlus className="w-5 h-5" />
                 React
               </button>
-              <button className="inline-flex items-center justify-center w-10 h-10 text-text-primary bg-surface-2 hover:bg-surface-3 ml-auto rounded-full border border-border-subtle shadow-sm hover:shadow-md hover:-translate-y-[1px] transition-all">
-                <MoreHorizontal className="w-5 h-5" />
-              </button>
+              <div className="relative ml-auto">
+                <button 
+                  onClick={() => setShowMoreMenu(!showMoreMenu)}
+                  className="inline-flex items-center justify-center w-10 h-10 text-text-primary bg-surface-2 hover:bg-surface-3 rounded-full border border-border-subtle shadow-sm hover:shadow-md hover:-translate-y-[1px] transition-all"
+                >
+                  <MoreHorizontal className="w-5 h-5" />
+                </button>
+                <AnimatePresence>
+                  {showMoreMenu && (
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.95, y: 4 }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.95, y: 4 }}
+                      className="absolute bottom-full right-0 mb-2 w-48 bg-surface-1 rounded-xl border border-border-subtle shadow-lg z-50 py-1 overflow-hidden"
+                    >
+                      <button
+                        onClick={() => {
+                          navigator.clipboard.writeText(email.body);
+                          addToast({ type: 'success', title: 'Message copied to clipboard' });
+                          setShowMoreMenu(false);
+                        }}
+                        className="w-full text-left px-4 py-2 text-sm text-text-primary hover:bg-surface-hover transition-colors font-medium"
+                      >
+                        Copy message body
+                      </button>
+                      <button
+                        onClick={() => {
+                          window.print();
+                          setShowMoreMenu(false);
+                        }}
+                        className="w-full text-left px-4 py-2 text-sm text-text-primary hover:bg-surface-hover transition-colors font-medium"
+                      >
+                        Print message
+                      </button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             </div>
           </motion.div>
         )}
