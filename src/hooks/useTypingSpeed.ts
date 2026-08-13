@@ -11,7 +11,6 @@ interface TypingSpeedResult {
 
 const REDLINE_WPM = 120;
 const MAX_RPM = 9000;
-const REDLINE_RPM = 7500;
 const IDLE_RPM = 800;
 const DECAY_RATE = 0.95; // WPM decay when not typing
 

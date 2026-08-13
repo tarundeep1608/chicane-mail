@@ -1,7 +1,7 @@
 'use client';
 
 import { useUIStore } from '@/store/uiStore';
-import { X, Moon, Sun, Monitor, Shield, Bell, Palette } from 'lucide-react';
+import { X, Moon, Sun, Shield, Bell, Palette } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export function SettingsModal() {

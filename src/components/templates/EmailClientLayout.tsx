@@ -30,7 +30,7 @@ export function EmailClientLayout() {
     >
       <TopAppBar />
 
-      <div className="flex-1 flex overflow-hidden md:gap-4 lg:gap-6 bg-surface-2/30">
+      <div className="flex-1 flex overflow-hidden bg-surface-2/30">
         {/* Sidebar */}
         <div
           className={`h-full border-r border-border-subtle ${
@@ -40,8 +40,10 @@ export function EmailClientLayout() {
           <Sidebar />
         </div>
 
-        {/* Main content area */}
-        <div className="flex-1 flex min-w-0 h-full relative">
+        {/* Main content area — hidden on mobile when sidebar is open */}
+        <div className={`flex-1 flex min-w-0 h-full relative ${
+          mobileView === 'sidebar' ? 'hidden md:flex' : 'flex'
+        }`}>
           <AnimatePresence mode="wait">
             {!selectedThreadId ? (
               <motion.div

@@ -45,7 +45,7 @@ export function InboxList() {
       </header>
 
       {/* Email list */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-6">
+      <div className="flex-1 overflow-y-auto px-3 sm:px-4 py-3 sm:py-4 pb-20 space-y-2 sm:space-y-3">
         {filteredThreads.length === 0 ? (
           <motion.div
             initial={{ opacity: 0 }}

@@ -1,11 +1,10 @@
 'use client';
 
-import { useState, useRef, useCallback, useEffect } from 'react';
+import { useState, useRef, useCallback } from 'react';
 import { Tachometer } from '@/components/atoms';
 import { useTypingSpeed } from '@/hooks/useTypingSpeed';
 import { useUIStore } from '@/store/uiStore';
 import { optimizeTone } from '@/services/ai-service';
-import { useAIStore } from '@/store/aiStore';
 import { Send, Wand2, Paperclip, X, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ToneOption } from '@/data/types';
@@ -32,22 +31,23 @@ export function ComposeBar({ replyTo, threadSubject, initialBody, onSend, onClos
   const [showUndoSend, setShowUndoSend] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const undoTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const savedBodyRef = useRef('');
   const { addToast } = useUIStore();
 
-  const { wpm, normalizedSpeed, isRedline, rpmValue, handleKeyPress, reset } = useTypingSpeed();
+  const { wpm, isRedline, rpmValue, handleKeyPress, reset } = useTypingSpeed();
 
   const handleSend = useCallback(() => {
     if (!body.trim()) return;
 
     // Show undo send bar
     setShowUndoSend(true);
-    const savedBody = body;
+    savedBodyRef.current = body;
     setBody('');
     reset();
 
     undoTimerRef.current = setTimeout(() => {
       setShowUndoSend(false);
-      onSend(savedBody);
+      onSend(savedBodyRef.current);
       addToast({ type: 'success', title: 'Message sent', duration: 3000 });
     }, 5000);
   }, [body, onSend, reset, addToast]);
@@ -57,6 +57,7 @@ export function ComposeBar({ replyTo, threadSubject, initialBody, onSend, onClos
       clearTimeout(undoTimerRef.current);
     }
     setShowUndoSend(false);
+    setBody(savedBodyRef.current);
     addToast({ type: 'info', title: 'Send cancelled' });
   }, [addToast]);
 
@@ -116,7 +117,7 @@ export function ComposeBar({ replyTo, threadSubject, initialBody, onSend, onClos
         )}
       </AnimatePresence>
 
-      <div className="p-3 space-y-2">
+      <div className="p-3 sm:p-4 space-y-2">
         {/* Reply header */}
         {replyTo && threadSubject && (
           <div className="flex items-center justify-between">
@@ -176,7 +177,7 @@ export function ComposeBar({ replyTo, threadSubject, initialBody, onSend, onClos
 
         {/* Action bar */}
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1 sm:gap-2">
             {/* Attachment */}
             <button className="inline-flex items-center justify-center w-10 h-10 text-text-primary bg-surface-2 hover:bg-surface-3 rounded-full border border-border-subtle shadow-sm hover:shadow-md transition-all">
               <Paperclip className="w-5 h-5" />
@@ -226,7 +227,7 @@ export function ComposeBar({ replyTo, threadSubject, initialBody, onSend, onClos
             <button
               onClick={handleSend}
               disabled={!body.trim() || showUndoSend}
-              className="inline-flex items-center gap-2 px-6 py-2 bg-chicane-orange disabled:opacity-40 disabled:cursor-not-allowed text-white text-base font-bold rounded-full border border-border-subtle shadow-sm hover:shadow-md transition-all h-10"
+              className="inline-flex items-center gap-2 px-4 sm:px-6 py-2 bg-chicane-orange disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm sm:text-base font-bold rounded-full border border-border-subtle shadow-sm hover:shadow-md transition-all h-10"
             >
               <Send className="w-4 h-4" />
               Send

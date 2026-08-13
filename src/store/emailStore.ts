@@ -2,7 +2,7 @@
 
 import { create } from 'zustand';
 import { Email, Thread, FolderType } from '@/data/types';
-import { mockEmails, mockThreads, getThreadsForFolder, searchThreads } from '@/data/mockData';
+import { mockEmails, mockThreads, getThreadsForFolder } from '@/data/mockData';
 
 interface EmailState {
   // Data
@@ -58,7 +58,6 @@ export const useEmailStore = create<EmailState>((set, get) => ({
   },
 
   setFolder: (folder) => {
-    const threads = getThreadsForFolder(folder);
     const state = get();
     
     // Apply folder filter using current email state
@@ -231,18 +230,39 @@ export const useEmailStore = create<EmailState>((set, get) => ({
   markThreadAsUnread: (threadId) => {
     set(state => {
       const emails = state.emails.map(e => {
-        if (e.threadId === threadId && e === state.emails.find(em => em.threadId === threadId)) {
+        if (e.threadId === threadId) {
           return { ...e, isRead: false };
         }
         return e;
       });
       const threads = state.threads.map(t => {
         if (t.id === threadId) {
-          return { ...t, isRead: false };
+          return { ...t, isRead: false, emails: t.emails.map(e => ({ ...e, isRead: false })) };
         }
         return t;
       });
-      return { emails, threads };
+      return {
+        emails,
+        threads,
+        filteredThreads: threads.filter(t => {
+          switch (state.selectedFolder) {
+            case 'inbox':
+              return t.emails.some(e => !e.isArchived && !e.isDeleted && e.from.id !== 'currentUser');
+            case 'starred':
+              return t.isStarred;
+            case 'archive':
+              return t.emails.some(e => e.isArchived);
+            case 'trash':
+              return t.emails.some(e => e.isDeleted);
+            case 'sent':
+              return t.emails.some(e => e.from.id === 'currentUser' && !e.isDeleted);
+            case 'drafts':
+              return t.emails.some(e => e.subject.includes('[DRAFT]'));
+            default:
+              return true;
+          }
+        }),
+      };
     });
   },
 
@@ -415,7 +435,6 @@ export const useEmailStore = create<EmailState>((set, get) => ({
   },
 
   getUnreadCount: (folder) => {
-    const state = get();
     const threads = getThreadsForFolder(folder);
     return threads.filter(t => !t.isRead).length;
   },

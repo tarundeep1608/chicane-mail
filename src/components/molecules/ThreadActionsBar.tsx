@@ -5,7 +5,7 @@ import { Thread, Label } from '@/data/types';
 import { labels } from '@/data/mockData';
 import {
   Sparkles, Star, Pin, Tag, Archive, Trash2,
-  MoreHorizontal, Clock, Mail, MailOpen, ChevronRight
+  MoreHorizontal, Mail, ChevronRight
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 

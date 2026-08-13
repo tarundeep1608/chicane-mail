@@ -1,7 +1,7 @@
 'use client';
 
 import { create } from 'zustand';
-import { AISummary, AISmartReply, AIToneResult, ToneOption } from '@/data/types';
+import { AISummary, AISmartReply, AIToneResult } from '@/data/types';
 
 interface AIState {
   // Summaries

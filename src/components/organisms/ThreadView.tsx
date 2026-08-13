@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useEmailStore } from '@/store/emailStore';
 import { useUIStore } from '@/store/uiStore';
 import { useAIStore } from '@/store/aiStore';
@@ -17,19 +17,8 @@ export function ThreadView() {
   const { addToast, replyingToEmailId, setReplyingToEmailId, setComposeData, setComposeOpen, setMobileView } = useUIStore();
   const { summaries, setSummary, smartReplies, setSmartReplies } = useAIStore();
 
-  const [isShaking, setIsShaking] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
-
   const thread = threads.find(t => t.id === selectedThreadId);
-
-  // Force Feedback screen shake for critical/high priority
-  useEffect(() => {
-    if (thread && (thread.priority === 'critical' || thread.priority === 'high')) {
-      setIsShaking(true);
-      const timer = setTimeout(() => setIsShaking(false), 500);
-      return () => clearTimeout(timer);
-    }
-  }, [selectedThreadId, thread]);
 
   // Auto-scroll to bottom on thread open
   useEffect(() => {
@@ -136,12 +125,12 @@ export function ThreadView() {
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-      className={`h-full flex flex-col bg-surface-0 ${isShaking ? 'screen-shake' : ''}`}
+      className={`h-full flex flex-col bg-surface-0 ${(thread.priority === 'critical' || thread.priority === 'high') ? 'screen-shake' : ''}`}
       aria-label={`Thread: ${thread.subject}`}
     >
       {/* Header */}
-      <header className="flex items-center justify-between px-8 h-20 border-b border-border-subtle flex-shrink-0">
-        <div className="flex items-center gap-4 min-w-0">
+      <header className="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 border-b border-border-subtle flex-shrink-0">
+        <div className="flex items-center gap-3 min-w-0">
           <button
             onClick={() => {
               selectThread(null);
@@ -156,7 +145,7 @@ export function ThreadView() {
             <h2 className="text-lg sm:text-xl font-bold text-text-primary truncate">
               {thread.subject}
             </h2>
-            <div className="flex items-center gap-2 mt-1">
+            <div className="flex items-center gap-1.5 sm:gap-2 mt-1 flex-wrap">
               {thread.labels.map(l => (
                 <Badge key={l.id} variant="label" label={l.name} color={l.color} />
               ))}
@@ -210,7 +199,7 @@ export function ThreadView() {
       </AnimatePresence>
 
       {/* Messages */}
-      <div ref={scrollRef} className="flex-1 overflow-y-auto px-6 sm:px-8 py-8 pb-12">
+      <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 sm:px-6 py-6 pb-12">
         <div className="w-full space-y-12">
           {thread.emails.map((email, index) => (
             <ThreadMessage
@@ -271,7 +260,7 @@ export function ThreadView() {
             <ComposeBar
               replyTo={replyingToEmailId}
               threadSubject={thread.subject}
-              onSend={(body) => {
+              onSend={() => {
                 addToast({ type: 'success', title: 'Reply sent' });
                 setReplyingToEmailId(null);
               }}
@@ -283,10 +272,10 @@ export function ThreadView() {
 
       {/* Quick reply trigger */}
       {!replyingToEmailId && (
-        <div className="px-8 py-6 border-t border-border-subtle flex-shrink-0 bg-surface-0">
+        <div className="px-4 sm:px-6 py-4 border-t border-border-subtle flex-shrink-0 bg-surface-0">
           <button
             onClick={() => setReplyingToEmailId(thread.emails[thread.emails.length - 1].id)}
-            className="w-full text-left px-6 py-5 bg-surface-1 rounded-full border border-border-subtle hover:bg-surface-2 hover:-translate-y-[1px] shadow-sm hover:shadow-md text-lg font-bold text-text-tertiary hover:text-text-secondary transition-all cursor-text flex items-center justify-between"
+            className="w-full text-left px-4 sm:px-6 py-4 bg-surface-1 rounded-full border border-border-subtle hover:bg-surface-2 hover:-translate-y-[1px] shadow-sm hover:shadow-md text-base sm:text-lg font-bold text-text-tertiary hover:text-text-secondary transition-all cursor-text flex items-center justify-between"
           >
             Reply to this thread... 
             <kbd className="text-sm bg-surface-3 px-3 py-1.5 rounded-md border border-border-subtle shadow-sm font-mono">r</kbd>

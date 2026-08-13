@@ -155,7 +155,7 @@ export function useKeyboardShortcuts() {
         // Search
         case '/': {
           e.preventDefault();
-          const searchInput = document.getElementById('search-input');
+          const searchInput = document.getElementById('global-search');
           searchInput?.focus();
           break;
         }
@@ -184,7 +184,6 @@ export function useKeyboardShortcuts() {
       shortcutsModalOpen,
       commandPaletteOpen,
       isModalOpen,
-      settingsOpen,
     ]
   );
 

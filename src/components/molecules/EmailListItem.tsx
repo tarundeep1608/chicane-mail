@@ -26,11 +26,11 @@ export function EmailListItem({ thread, isSelected, onSelect, onStar }: EmailLis
       exit={{ opacity: 0, x: -100, height: 0 }}
       transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
       onClick={onSelect}
-      role="button"
+      role="option"
       tabIndex={0}
       aria-label={`Email from ${sender.name}: ${thread.subject}`}
       aria-selected={isSelected}
-      className={`group relative flex gap-6 px-10 py-8 cursor-pointer rounded-3xl border border-border-subtle shadow-sm hover:shadow-md transition-all duration-200 ${
+      className={`group relative flex gap-3 sm:gap-4 px-4 sm:px-5 py-3.5 sm:py-4 cursor-pointer rounded-2xl border border-border-subtle shadow-sm hover:shadow-md transition-all duration-200 ${
         isSelected
           ? 'bg-chicane-orange-glow border-l-4 border-l-chicane-orange'
           : thread.isRead
@@ -48,7 +48,7 @@ export function EmailListItem({ thread, isSelected, onSelect, onStar }: EmailLis
         {/* Top row: sender + time */}
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <span className={`text-lg truncate ${thread.isRead ? 'text-text-secondary font-normal' : 'text-text-primary font-bold'}`}>
+            <span className={`text-base truncate ${thread.isRead ? 'text-text-secondary font-normal' : 'text-text-primary font-bold'}`}>
               {sender.name}
             </span>
             {sender.isExternal && <Badge variant="external" />}
@@ -66,18 +66,18 @@ export function EmailListItem({ thread, isSelected, onSelect, onStar }: EmailLis
           {!thread.isRead && (
             <span className="w-3 h-3 bg-chicane-orange rounded-full flex-shrink-0" />
           )}
-          <span className={`text-lg truncate ${thread.isRead ? 'text-text-secondary' : 'text-text-primary font-medium'}`}>
+          <span className={`text-base truncate ${thread.isRead ? 'text-text-secondary' : 'text-text-primary font-medium'}`}>
             {thread.subject}
           </span>
         </div>
 
         {/* Preview */}
-        <p className="text-base text-text-tertiary truncate leading-relaxed">
+        <p className="text-sm text-text-tertiary truncate leading-relaxed">
           {thread.snippet}
         </p>
 
         {/* Bottom row: labels + meta */}
-        <div className="flex items-center gap-3 pt-3 flex-wrap">
+        <div className="flex items-center gap-2 pt-2 flex-wrap">
           {(thread.priority === 'critical' || thread.priority === 'high') && (
             <Badge variant="priority" label={thread.priority} />
           )}

@@ -17,7 +17,7 @@ export function TopAppBar() {
       <div className="flex items-center gap-2 sm:gap-4 md:w-64 flex-shrink-0">
         <button
           onClick={toggleSidebar}
-          className="w-10 h-10 flex items-center justify-center rounded-full text-text-secondary hover:bg-surface-2 transition-colors"
+          className="hidden md:flex w-10 h-10 items-center justify-center rounded-full text-text-secondary hover:bg-surface-2 transition-colors"
           aria-label="Toggle sidebar"
         >
           <Menu className="w-5 h-5" />

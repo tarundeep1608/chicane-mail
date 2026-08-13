@@ -48,13 +48,13 @@ export function ThreadMessage({ email, isLast, onReply }: ThreadMessageProps) {
       {/* Header */}
       <button
         onClick={() => setIsCollapsed(!isCollapsed)}
-        className="w-full flex items-center gap-6 px-10 py-8 text-left hover:bg-surface-hover/50 transition-colors focus-visible:outline focus-visible:outline-chicane-orange"
+        className="w-full flex items-center gap-3 sm:gap-5 px-4 sm:px-6 py-4 sm:py-5 text-left hover:bg-surface-hover/50 transition-colors focus-visible:outline focus-visible:outline-chicane-orange"
         aria-expanded={!isCollapsed}
       >
         <Avatar contact={email.from} size="lg" showStatus />
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
-            <span className="text-lg font-bold text-text-primary truncate">
+            <span className="text-base font-bold text-text-primary truncate">
               {email.from.name}
             </span>
             {email.from.isExternal && <Badge variant="external" />}
@@ -77,8 +77,8 @@ export function ThreadMessage({ email, isLast, onReply }: ThreadMessageProps) {
             </div>
           )}
         </div>
-        <div className="flex items-center gap-2 flex-shrink-0">
-          <time className="text-xs text-text-tertiary font-mono">
+        <div className="flex items-center gap-2 flex-shrink-0 ml-2">
+          <time className="text-xs text-text-tertiary font-mono hidden sm:block">
             {formattedDate}
           </time>
           {isCollapsed ? (
@@ -100,13 +100,13 @@ export function ThreadMessage({ email, isLast, onReply }: ThreadMessageProps) {
           >
             {/* Email content */}
             <div
-              className="email-body px-10 py-8 border-t border-border-subtle"
+              className="email-body px-4 sm:px-6 py-4 sm:py-6 border-t border-border-subtle"
               dangerouslySetInnerHTML={{ __html: sanitizedBody }}
             />
 
             {/* Attachments */}
             {email.attachments.length > 0 && (
-              <div className="px-10 pb-6">
+              <div className="px-4 sm:px-6 pb-4">
                 <div className="flex flex-wrap gap-2">
                   {email.attachments.map(att => (
                     <AttachmentChip key={att.id} attachment={att} />
@@ -117,7 +117,7 @@ export function ThreadMessage({ email, isLast, onReply }: ThreadMessageProps) {
 
             {/* Reactions */}
             {(email.reactions.length > 0 || showReactions) && (
-              <div className="px-10 pb-8 flex items-center gap-3 flex-wrap">
+              <div className="px-4 sm:px-6 pb-4 flex items-center gap-2 sm:gap-3 flex-wrap">
                 {email.reactions.map(reaction => (
                   <button
                     key={reaction.emoji}
@@ -168,27 +168,27 @@ export function ThreadMessage({ email, isLast, onReply }: ThreadMessageProps) {
             )}
 
             {/* Action bar */}
-            <div className="px-10 pb-10 pt-6 flex items-center gap-5 flex-wrap">
+            <div className="px-4 sm:px-6 pb-6 pt-3 flex items-center gap-2 sm:gap-3 flex-wrap">
               <button
                 onClick={onReply}
-                className="inline-flex items-center gap-3 px-6 py-3 text-base font-bold text-text-primary bg-surface-2 hover:bg-surface-3 rounded-2xl border border-border-subtle shadow-sm hover:shadow-md hover:-translate-y-[1px] transition-all"
+                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 text-sm sm:text-base font-bold text-text-primary bg-surface-2 hover:bg-surface-3 rounded-2xl border border-border-subtle shadow-sm hover:shadow-md hover:-translate-y-[1px] transition-all"
               >
                 <Reply className="w-5 h-5" />
                 Reply
               </button>
-              <button className="inline-flex items-center gap-3 px-6 py-3 text-base font-bold text-text-primary bg-surface-2 hover:bg-surface-3 rounded-2xl border border-border-subtle shadow-sm hover:shadow-md hover:-translate-y-[1px] transition-all">
+              <button className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 text-sm sm:text-base font-bold text-text-primary bg-surface-2 hover:bg-surface-3 rounded-2xl border border-border-subtle shadow-sm hover:shadow-md hover:-translate-y-[1px] transition-all">
                 <Forward className="w-5 h-5" />
                 Forward
               </button>
               <button
                 onClick={() => setShowReactions(!showReactions)}
-                className="inline-flex items-center gap-3 px-6 py-3 text-base font-bold text-text-primary bg-surface-2 hover:bg-surface-3 rounded-2xl border border-border-subtle shadow-sm hover:shadow-md hover:-translate-y-[1px] transition-all"
+                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 text-sm sm:text-base font-bold text-text-primary bg-surface-2 hover:bg-surface-3 rounded-2xl border border-border-subtle shadow-sm hover:shadow-md hover:-translate-y-[1px] transition-all"
               >
                 <SmilePlus className="w-5 h-5" />
                 React
               </button>
-              <button className="inline-flex items-center justify-center w-12 h-12 text-text-primary bg-surface-2 hover:bg-surface-3 ml-auto rounded-full border border-border-subtle shadow-sm hover:shadow-md hover:-translate-y-[1px] transition-all">
-                <MoreHorizontal className="w-6 h-6" />
+              <button className="inline-flex items-center justify-center w-10 h-10 text-text-primary bg-surface-2 hover:bg-surface-3 ml-auto rounded-full border border-border-subtle shadow-sm hover:shadow-md hover:-translate-y-[1px] transition-all">
+                <MoreHorizontal className="w-5 h-5" />
               </button>
             </div>
           </motion.div>

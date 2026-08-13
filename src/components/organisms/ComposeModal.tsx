@@ -10,20 +10,18 @@ import { motion, AnimatePresence } from 'framer-motion';
 export function ComposeModal() {
   const { composeOpen, setComposeOpen, composeData, setComposeData, resetCompose, addToast } = useUIStore();
   const [showTemplates, setShowTemplates] = useState(false);
-  const [toSearch, setToSearch] = useState('');
 
   const filteredContacts = contacts
     .filter(c => c.id !== 'currentUser')
-    .filter(c =>
-      c.name.toLowerCase().includes(toSearch.toLowerCase()) ||
-      c.email.toLowerCase().includes(toSearch.toLowerCase())
-    );
+    .filter(c => {
+      const q = composeData.to?.toLowerCase() || '';
+      return c.name.toLowerCase().includes(q) || c.email.toLowerCase().includes(q);
+    });
 
   const handleClose = () => {
     setComposeOpen(false);
     resetCompose();
     setShowTemplates(false);
-    setToSearch('');
   };
 
   const handleTemplateSelect = (template: typeof emailTemplates[0]) => {
@@ -34,7 +32,7 @@ export function ComposeModal() {
     setShowTemplates(false);
   };
 
-  const handleSend = (body: string) => {
+  const handleSend = () => {
     addToast({ type: 'success', title: 'Email sent!' });
     handleClose();
   };
@@ -116,25 +114,21 @@ export function ComposeModal() {
                 <span className="text-sm font-bold text-text-tertiary w-10">To:</span>
                 <input
                   type="text"
-                  value={composeData.to || toSearch}
-                  onChange={(e) => {
-                    setToSearch(e.target.value);
-                    setComposeData({ to: e.target.value });
-                  }}
+                  value={composeData.to || ''}
+                  onChange={(e) => setComposeData({ to: e.target.value })}
                   placeholder="Search contacts or type email..."
                   className="flex-1 bg-transparent text-base text-text-primary placeholder:text-text-tertiary focus:outline-none"
                   aria-label="To"
                 />
               </div>
               {/* Contact suggestions */}
-              {toSearch && !composeData.to?.includes('@') && (
+              {composeData.to && !composeData.to.includes('@') && (
                 <div className="mt-3 max-h-40 overflow-y-auto space-y-2">
                   {filteredContacts.slice(0, 5).map(c => (
                     <button
                       key={c.id}
                       onClick={() => {
                         setComposeData({ to: c.email });
-                        setToSearch('');
                       }}
                       className="w-full flex items-center gap-3 px-3 py-2 bg-surface-2 rounded-xl border border-border-subtle shadow-sm hover:-translate-y-[1px] hover:shadow-md transition-all text-left"
                     >
